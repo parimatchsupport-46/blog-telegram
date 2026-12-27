@@ -1,0 +1,740 @@
+/* ================================
+   Clean Flat 2D Mobile-Only UI
+   ================================ */
+
+:root {
+  --outer-bg: #E2E9F1;
+  --outer-border: #CBD5E1;
+
+  --bg: #F4F7FA;
+  --surface: #FFFFFF;
+  --border: #D9E2EC;
+  --border-strong: #C4D1DF;
+
+  --ink: #0F172A;
+  --ink-secondary: #475569;
+  --ink-muted: #526071;
+
+  /* Category accents (flat 2D soft tints + crisp inks) */
+  --deposit-bg: #ECFDF5;
+  --deposit-border: #A7F3D0;
+  --deposit-ink: #047857;
+
+  --withdrawal-bg: #EFF6FF;
+  --withdrawal-border: #BFDBFE;
+  --withdrawal-ink: #1D4ED8;
+
+  --email-bg: #FFFBEB;
+  --email-border: #FDE68A;
+  --email-ink: #B45309;
+
+  --account-bg: #FEF2F2;
+  --account-border: #FECACA;
+  --account-ink: #B91C1C;
+
+  /* Official Telegram Blue (high-contrast AA with white text) */
+  --tg-blue: #007AB8;
+  --tg-blue-hover: #006CA3;
+  --tg-blue-edge: #005580;
+  --tg-card-bg: #EAF6FC;
+  --tg-card-border: #B6DFF5;
+  --tg-badge: #0088CC;
+
+  --radius-card: 16px;
+  --radius-icon: 12px;
+  --radius-btn: 14px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.45;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Mobile-only single-column shell */
+.app-shell {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--bg);
+  padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+}
+
+/* Subtle centered 2D mobile frame on larger screens */
+@media (min-width: 480px) {
+  body {
+    background-color: var(--outer-bg);
+    padding: 16px;
+  }
+
+  .app-shell {
+    min-height: calc(100vh - 32px);
+    min-height: calc(100dvh - 32px);
+    border-radius: 24px;
+    border: 1.5px solid var(--outer-border);
+    box-shadow: 0 6px 0 var(--outer-border);
+    padding: 18px 18px 16px;
+  }
+}
+
+/* ================================
+   Header / Hero
+   ================================ */
+
+.hero {
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  box-shadow: 0 3px 0 var(--border);
+  border-radius: 18px;
+  padding: 15px 16px 14px;
+  margin-bottom: 14px;
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background-color: var(--ink);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 0 #334155;
+  flex-shrink: 0;
+}
+
+.brand-mark svg {
+  width: 22px;
+  height: 22px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--deposit-ink);
+  background-color: var(--deposit-bg);
+  border: 1.5px solid var(--deposit-border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #10B981;
+}
+
+.hero-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.hero-subtitle {
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
+/* ================================
+   Main Content & Section Head
+   ================================ */
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 0 2px;
+}
+
+.section-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.toggle-all-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--tg-blue);
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 8px;
+}
+
+.toggle-all-btn:hover {
+  background-color: var(--tg-card-bg);
+}
+
+.toggle-all-btn:focus-visible {
+  outline: 2px solid var(--tg-blue);
+  outline-offset: 2px;
+}
+
+/* ================================
+   Topic Accordion Cards (2D Flat)
+   ================================ */
+
+.topic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.topic-card {
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  box-shadow: 0 3px 0 var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  transition: border-color 0.18s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.topic-card:not(.is-open):hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 3px 0 var(--border-strong);
+}
+
+.topic-card.is-open[data-topic="deposit"] {
+  border-color: var(--deposit-border);
+  box-shadow: 0 3px 0 var(--deposit-border);
+}
+
+.topic-card.is-open[data-topic="withdrawal"] {
+  border-color: var(--withdrawal-border);
+  box-shadow: 0 3px 0 var(--withdrawal-border);
+}
+
+.topic-card.is-open[data-topic="email"] {
+  border-color: var(--email-border);
+  box-shadow: 0 3px 0 var(--email-border);
+}
+
+.topic-card.is-open[data-topic="account"] {
+  border-color: var(--account-border);
+  box-shadow: 0 3px 0 var(--account-border);
+}
+
+.topic-trigger {
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  text-align: left;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  color: inherit;
+  min-height: 65px;
+}
+
+.topic-trigger:active {
+  background-color: #F8FAFC;
+}
+
+.topic-trigger:focus-visible {
+  outline: 2px solid var(--tg-blue);
+  outline-offset: -3px;
+  border-radius: calc(var(--radius-card) - 2px);
+}
+
+.topic-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-icon);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1.5px solid transparent;
+}
+
+.topic-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.topic-icon--deposit {
+  background-color: var(--deposit-bg);
+  border-color: var(--deposit-border);
+  color: var(--deposit-ink);
+}
+
+.topic-icon--withdrawal {
+  background-color: var(--withdrawal-bg);
+  border-color: var(--withdrawal-border);
+  color: var(--withdrawal-ink);
+}
+
+.topic-icon--email {
+  background-color: var(--email-bg);
+  border-color: var(--email-border);
+  color: var(--email-ink);
+}
+
+.topic-icon--account {
+  background-color: var(--account-bg);
+  border-color: var(--account-border);
+  color: var(--account-ink);
+}
+
+.topic-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.topic-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.topic-summary {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  line-height: 1.3;
+}
+
+.topic-chevron {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background-color: var(--bg);
+  border: 1.5px solid var(--border);
+  color: var(--ink-secondary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.22s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.topic-chevron svg {
+  width: 15px;
+  height: 15px;
+}
+
+.topic-card.is-open .topic-chevron {
+  transform: rotate(180deg);
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+/* Smooth accordion expand using CSS Grid */
+.topic-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.24s ease;
+}
+
+.topic-card.is-open .topic-panel {
+  grid-template-rows: 1fr;
+}
+
+.topic-panel-inner {
+  overflow: hidden;
+  padding: 0 14px;
+  border-top: 1.5px solid transparent;
+  transition: padding 0.24s ease, border-color 0.2s ease;
+}
+
+.topic-card.is-open .topic-panel-inner {
+  padding: 13px 14px 15px;
+  border-top-color: #EDF2F7;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.info-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+}
+
+.info-chip--deposit {
+  background-color: var(--deposit-bg);
+  border-color: var(--deposit-border);
+  color: var(--deposit-ink);
+}
+
+.info-chip--withdrawal {
+  background-color: var(--withdrawal-bg);
+  border-color: var(--withdrawal-border);
+  color: var(--withdrawal-ink);
+}
+
+.info-chip--email {
+  background-color: var(--email-bg);
+  border-color: var(--email-border);
+  color: var(--email-ink);
+}
+
+.info-chip--account {
+  background-color: var(--account-bg);
+  border-color: var(--account-border);
+  color: var(--account-ink);
+}
+
+.detail-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 13px;
+}
+
+.detail-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.855rem;
+  color: #334155;
+  line-height: 1.48;
+}
+
+.detail-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.54em;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background-color: #94A3B8;
+}
+
+.topic-card[data-topic="deposit"] .detail-list li::before {
+  background-color: var(--deposit-ink);
+}
+
+.topic-card[data-topic="withdrawal"] .detail-list li::before {
+  background-color: var(--withdrawal-ink);
+}
+
+.topic-card[data-topic="email"] .detail-list li::before {
+  background-color: var(--email-ink);
+}
+
+.topic-card[data-topic="account"] .detail-list li::before {
+  background-color: var(--account-ink);
+}
+
+.detail-list strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.inline-help-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--tg-blue);
+  text-decoration: none;
+  background-color: var(--tg-card-bg);
+  border: 1.5px solid var(--tg-card-border);
+  border-radius: 10px;
+  padding: 7px 11px;
+  transition: background-color 0.15s ease;
+}
+
+.inline-help-link:hover {
+  background-color: #D9EFFA;
+}
+
+.inline-help-link:focus-visible {
+  outline: 2px solid var(--tg-blue);
+  outline-offset: 2px;
+}
+
+/* ================================
+   Join Telegram CTA Card
+   ================================ */
+
+.telegram-card {
+  background-color: var(--tg-card-bg);
+  border: 1.5px solid var(--tg-card-border);
+  box-shadow: 0 3px 0 var(--tg-card-border);
+  border-radius: 18px;
+  padding: 14px 15px 13px;
+  margin-bottom: 12px;
+}
+
+.telegram-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.telegram-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: var(--tg-badge);
+  background-color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 0 var(--tg-card-border);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.telegram-badge svg {
+  width: 42px;
+  height: 42px;
+  display: block;
+}
+
+.telegram-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: 2px;
+}
+
+.telegram-desc {
+  font-size: 0.82rem;
+  color: #334155;
+  line-height: 1.38;
+}
+
+.telegram-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  background-color: var(--tg-blue);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  padding: 13px 18px;
+  border-radius: var(--radius-btn);
+  border: 1.5px solid var(--tg-blue-edge);
+  box-shadow: 0 3px 0 var(--tg-blue-edge);
+  cursor: pointer;
+  transition: background-color 0.14s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.telegram-btn:hover {
+  background-color: var(--tg-blue-hover);
+}
+
+.telegram-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--tg-blue-edge);
+}
+
+.telegram-btn:focus-visible {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.telegram-btn-logo {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.telegram-btn-arrow {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  opacity: 0.92;
+}
+
+.telegram-note {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #3E5469;
+}
+
+/* ================================
+   Footer Safety Tip
+   ================================ */
+
+.footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding: 6px 6px 2px;
+}
+
+.footer svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--ink-secondary);
+}
+
+/* ================================
+   Floating Sticky Join Telegram Dock
+   ================================ */
+
+.sticky-cta {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--bg);
+  border-top: 1.5px solid var(--border);
+  padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(105%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  transition: transform 0.22s ease, opacity 0.18s ease;
+}
+
+@media (min-width: 480px) {
+  .sticky-cta {
+    border-left: 1.5px solid var(--outer-border);
+    border-right: 1.5px solid var(--outer-border);
+    border-radius: 16px 16px 0 0;
+    padding: 10px 18px 14px;
+  }
+}
+
+.sticky-cta.is-visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.telegram-btn--sticky {
+  padding: 11px 18px;
+}
+
+/* Extra compact phones (e.g. 320px wide) */
+@media (max-width: 350px) {
+  .app-shell {
+    padding: 14px 12px 20px;
+  }
+
+  .hero {
+    padding: 15px 14px;
+  }
+
+  .hero-title {
+    font-size: 1.35rem;
+  }
+
+  .topic-trigger {
+    padding: 11px 12px;
+    gap: 10px;
+  }
+
+  .topic-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .topic-name {
+    font-size: 0.92rem;
+  }
+
+  .topic-summary {
+    font-size: 0.76rem;
+  }
+
+  .sticky-cta {
+    padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .topic-card,
+  .topic-chevron,
+  .topic-panel,
+  .topic-panel-inner,
+  .telegram-btn,
+  .sticky-cta {
+    transition: none;
+  }
+}
